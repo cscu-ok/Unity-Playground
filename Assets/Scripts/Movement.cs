@@ -15,10 +15,12 @@ public class Movement : MonoBehaviour
     private Rigidbody rb;
 
     void Start()
+    
     {
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;    // We don't want physics to rotate us, we only want to move
     }
+
     void Update()
     {   // Read input in Update — it polls every frame so nothing gets missed
         inputMovement.x = Input.GetAxisRaw("Horizontal");
@@ -43,4 +45,18 @@ public class Movement : MonoBehaviour
         // Move the Rigidbody to the new position using our smoothed velocity
         rb.MovePosition(rb.position + currentVelocity * Time.fixedDeltaTime);
     }
+
+    public void BounceUp(float force)
+    {
+        //kill all horizontal momentum when bouncing up
+        currentVelocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
+        rb.AddForce(Vector3.up * force, ForceMode.Impulse);
+
+    }
+
+
+
+
 }
+
