@@ -38,4 +38,14 @@ public class Move : MonoBehaviour
 
         rb.MovePosition(rb.position + currentVelocity * Time.fixedDeltaTime); 
     }
+
+    public void BounceUp(float force){
+        // kill all horizontal momentum
+        currentVelocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero; 
+        rb.AddForce(Vector3.up * force, ForceMode.Impulse);
+    }
+
+
+    
 }
